@@ -1,6 +1,11 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { DashboardPage } from './DashboardPage'
+import { ShieldMark } from './components/ShieldMark'
 import type { LoginCredentials } from './types'
 import './App.css'
+
+// TODO: Replace this preview flag with authentication state or protected routes.
+const SHOW_DASHBOARD_PREVIEW = true
 
 async function simulateLogin(credentials: LoginCredentials): Promise<void> {
   await new Promise((resolve) => window.setTimeout(resolve, 900))
@@ -12,30 +17,7 @@ async function simulateLogin(credentials: LoginCredentials): Promise<void> {
   throw new Error('Invalid email or password. Please try again.')
 }
 
-function ShieldMark() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="shield-mark"
-      viewBox="0 0 48 48"
-      fill="none"
-    >
-      <path
-        d="M24 4 40 10v11c0 10.3-6.4 18.8-16 23-9.6-4.2-16-12.7-16-23V10l16-6Z"
-        fill="currentColor"
-      />
-      <path
-        d="m17 24 4.2 4.2L31.5 18"
-        stroke="#06120e"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
-function App() {
+function LoginPage() {
   const [userEmail, setUserEmail] = useState('')
   const [userPass, setUserPass] = useState('')
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -243,6 +225,10 @@ function App() {
       </section>
     </main>
   )
+}
+
+function App() {
+  return SHOW_DASHBOARD_PREVIEW ? <DashboardPage /> : <LoginPage />
 }
 
 export default App
