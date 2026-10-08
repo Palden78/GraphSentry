@@ -13,6 +13,17 @@ export type AuthenticatedUser = {
   initials: string
 }
 
+export type DashboardMetric = {
+  label: string
+  value: string
+  detail: string
+  trend: string
+  tone: MetricTone
+  icon: string
+}
+
+export type MetricTone = 'critical' | 'warning' | 'positive' | 'neutral'
+
 export type Severity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW'
 
 export type FindingStatus =
@@ -21,14 +32,39 @@ export type FindingStatus =
   | 'RESOLVED'
   | 'FALSE_POSITIVE'
 
+export type Environment = 'Production' | 'Staging' | 'Development'
+
 export type DashboardFinding = {
   id: string
   cveId: string
   assetName: string
-  environment: 'Production' | 'Staging' | 'Development'
+  environment: Environment
   severity: Severity
   cvssScore: number
   status: FindingStatus
   assignee: string | null
   updatedAt: string
+}
+
+export type ActivityItem = {
+  id: string
+  initials: string
+  text: string
+  time: string
+}
+
+export type TriageSummary = {
+  open: number
+  inProgress: number
+  resolvedThisWeek: number
+  criticalUnassigned: number
+  activeAnalystInitials: string[]
+  totalActiveAnalysts: number
+}
+
+export type EnvironmentRisk = {
+  environment: Environment
+  assetCount: number
+  exposurePercentage: number
+  risk: 'High' | 'Medium' | 'Low'
 }
